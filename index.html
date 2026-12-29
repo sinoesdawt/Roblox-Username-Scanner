@@ -2,39 +2,99 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Roblox Username Scanner</title>
+<meta name="theme-color" content="#090611">
+<title>Roblox Username Scanner — Neon Edition</title>
 <style>
-:root{color-scheme:dark;--bg:#090811;--panel:#141120;--line:#2a2340;--purple:#9865ff;--pink:#d45bff;--muted:#a69bbd}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#38205d 0,transparent 48%),var(--bg);color:#f7f3ff;font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
-.wrap{max-width:1100px;margin:auto;padding:38px 22px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:.4px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#a36aff,#5427a8);display:grid;place-items:center;box-shadow:0 8px 30px #8045ff44;font-size:21px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:#cbb9ef;font-size:12px}
-.hero{text-align:center;margin:48px auto 34px}.eyebrow{color:#c39cff;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:12px 0;background:linear-gradient(90deg,#fff,#c9aaff 60%,#e7a8ff);background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0}
-.panel{background:linear-gradient(180deg,#171326,#100e19);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 60px #0006}.controls{display:grid;grid-template-columns:1fr 180px auto;gap:12px;align-items:end}.field label{display:block;color:#c9bddb;font-size:12px;font-weight:700;margin:0 0 8px}.field input,.field select{width:100%;background:#0b0912;border:1px solid #382c50;border-radius:11px;padding:13px;color:#fff;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9865ff22}
-button{border:0;border-radius:11px;padding:13px 18px;background:linear-gradient(135deg,#9b65ff,#703bd2);color:white;font-weight:800;font:inherit;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#211a30;border:1px solid #44345f;color:#e9ddff}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:20px 0 8px}.track{height:7px;background:#292237;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#8654ff,#d46bff);transition:width .2s}
-.resultshead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 12px}.resultshead h2{font-size:17px;margin:0}.counts{color:var(--muted);font-size:12px}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 13px;background:#0d0b15;border:1px solid #282137;border-radius:12px;min-width:0}.username{font-weight:750;overflow-wrap:anywhere}.status{font-size:10px;font-weight:900;letter-spacing:.7px;padding:5px 8px;border-radius:99px;white-space:nowrap}.taken{color:#ff8b9d;background:#541e32}.free{color:#8ff0bd;background:#123c2b}.checking{color:#d3baff;background:#33204f}.error{color:#ffc78a;background:#4b321b}.note{color:#968aa8;font-size:12px;margin-top:18px}.empty{text-align:center;padding:34px 10px;color:#897d9c;border:1px dashed #332942;border-radius:13px}.small{font-size:12px;color:var(--muted)}
-@media(max-width:700px){.controls{grid-template-columns:1fr 1fr}.controls .field:first-child{grid-column:1/-1}.controls button{grid-column:1/-1}.list{grid-template-columns:1fr}.top{margin-bottom:15px}.hero{margin:34px auto 25px}}
+:root{color-scheme:dark;--bg:#080610;--panel:rgba(20,15,34,.82);--line:#30234a;--purple:#9b63ff;--pink:#e16bff;--muted:#a99dbd;--green:#70f0b0;--red:#ff819e;--amber:#ffc77f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% -18%,#51217b 0,transparent 38%),radial-gradient(ellipse at 0% 60%,#25134c66,transparent 38%),#080610;color:#f8f4ff;font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+#particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1160px;margin:auto;padding:30px 22px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:17px;letter-spacing:.8px}
+.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(140deg,#c17aff,#6427c4);display:grid;place-items:center;box-shadow:0 0 32px #9a55ff77,inset 0 1px #fff8;font-size:22px}
+.topright{display:flex;align-items:center;gap:9px}.pill{border:1px solid #60477f;border-radius:99px;padding:7px 12px;color:#d8c6fa;font-size:11px;letter-spacing:1px;background:#160f25aa}
+.hero{text-align:center;margin:28px auto 30px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d0aaff;font-size:11px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,#bb80ff)}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.04;margin:14px 0 12px;letter-spacing:-2px;background:linear-gradient(100deg,#fff 12%,#d1b3ff 52%,#f2aaff);background-clip:text;color:transparent;filter:drop-shadow(0 4px 22px #a75cff35)}
+.hero p{color:var(--muted);margin:0;font-size:15px}
+.panel{background:linear-gradient(145deg,rgba(28,20,45,.92),rgba(13,10,22,.94));border:1px solid #483360;border-radius:24px;padding:23px;box-shadow:0 22px 80px #0008,0 0 45px #8c49ff12,inset 0 1px #ffffff0c;backdrop-filter:blur(16px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#d6a1ff,transparent);opacity:.8}
+.controls{display:grid;grid-template-columns:1fr 190px auto;gap:13px;align-items:end}
+.field label{display:block;color:#d5c9e6;font-size:12px;font-weight:800;margin:0 0 8px}
+.field input,.field select{width:100%;background:#0b0812;border:1px solid #45345e;border-radius:12px;padding:14px;color:#fff;font:inherit;outline:none;transition:.2s}
+.field input:focus,.field select:focus{border-color:#b17aff;box-shadow:0 0 0 3px #9865ff28,0 0 24px #9865ff1c}
+button{border:1px solid transparent;border-radius:12px;padding:13px 18px;background:linear-gradient(120deg,#a76aff,#7739d8);color:white;font-weight:850;font:inherit;cursor:pointer;transition:transform .18s,filter .18s,box-shadow .18s;box-shadow:0 7px 22px #7c43d933}
+button:hover{filter:brightness(1.15);transform:translateY(-2px);box-shadow:0 10px 28px #9a55ff55}
+button:active{transform:translateY(0) scale(.98)}button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.secondary{background:#21182f;border:1px solid #4a3862;color:#eadfff;box-shadow:none}.secondary:hover{background:#302044;box-shadow:0 7px 20px #0004}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.progressrow{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin:22px 0 9px}
+.track{height:9px;background:#2b203a;border-radius:20px;overflow:hidden;border:1px solid #3d2c53}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#8654ff,#c46bff,#f18dff);background-size:200% 100%;box-shadow:0 0 18px #c26bff99;transition:width .25s;animation:flow 2.5s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 4px}
+.stat{padding:13px 15px;border:1px solid #342747;border-radius:14px;background:linear-gradient(145deg,#21172f99,#100c19cc);min-width:0}
+.stat .num{font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.5px}.stat .cap{font-size:10px;color:#a99bbd;text-transform:uppercase;letter-spacing:1.2px;margin-top:5px;font-weight:800}
+.stat.available .num{color:var(--green)}.stat.taken .num{color:var(--red)}.stat.failed .num{color:var(--amber)}
+.resultshead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:27px 0 12px}.resultshead h2{font-size:17px;margin:0;letter-spacing:.2px}.counts{color:var(--muted);font-size:12px}
+.resulttools{display:flex;gap:9px;align-items:center;margin-bottom:12px}.resulttools input{flex:1;min-width:0;background:#0b0812;border:1px solid #3c2d50;border-radius:10px;padding:10px 12px;color:#fff;font:inherit;outline:none}.resulttools select{background:#0b0812;border:1px solid #3c2d50;border-radius:10px;padding:10px;color:#eee;font:inherit}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 13px;background:linear-gradient(110deg,#100c19,#151020);border:1px solid #302541;border-radius:13px;min-width:0;animation:rise .32s both;transition:border-color .18s,transform .18s,background .18s}
+.item:hover{border-color:#8e5bc5;transform:translateY(-2px);background:linear-gradient(110deg,#1b1229,#20132c)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.namewrap{display:flex;align-items:center;gap:10px;min-width:0}.index{font-size:10px;color:#746686;width:20px;flex:none}.username{font-weight:850;overflow-wrap:anywhere;letter-spacing:.3px}
+.status{font-size:10px;font-weight:950;letter-spacing:.7px;padding:5px 8px;border-radius:99px;white-space:nowrap;flex:none}
+.taken{color:#ff9aae;background:#501d33;border:1px solid #873c5b}.free{color:#8ff0bd;background:#123c2b;border:1px solid #236b4a}.checking{color:#d3baff;background:#33204f;border:1px solid #65418e;animation:pulse 1s infinite alternate}.error{color:#ffc78a;background:#4b321b;border:1px solid #80572d}
+@keyframes pulse{to{opacity:.55}}
+.copyone{padding:5px 8px;border-radius:8px;background:#241a32;border:1px solid #443355;color:#cdb9e9;font-size:11px;box-shadow:none}
+.empty{text-align:center;padding:36px 10px;color:#9889aa;border:1px dashed #49365f;border-radius:14px;background:#100c1888}
+.note{color:#9588a7;font-size:11px;margin:17px 2px 0}.footer{text-align:center;color:#6f627f;font-size:11px;margin-top:20px;letter-spacing:.5px}
+@media(max-width:720px){.controls{grid-template-columns:1fr 1fr}.controls .field:first-child{grid-column:1/-1}.controls #generate{grid-column:1/-1}.list{grid-template-columns:1fr}.top{margin-bottom:22px}.hero{margin:25px auto}.panel{padding:16px}.stats{gap:7px}.stat{padding:11px}.stat .num{font-size:20px}.resulttools{flex-wrap:wrap}.resulttools input{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">R</div> ROBLOX USERNAME SCANNER</div><div class="pill">PUBLIC USER LOOKUP</div></header>
-<section class="hero"><div class="eyebrow">Find your next username</div><h1>Username Scanner</h1><p>Generate names and check whether Roblox returns an existing account.</p></section>
+<body>
+<canvas id="particles"></canvas>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="logo">R</div><span>ROBLOX USERNAME SCANNER</span></div><div class="topright"><div class="pill">✦ NEON EDITION</div><div class="pill">PUBLIC USER LOOKUP</div></div></header>
+<section class="hero"><div class="eyebrow">Live username discovery</div><h1>Find Your Next Username</h1><p>Generate 50 ideas, check them against Roblox's public account lookup, and copy your favorites.</p></section>
 <section class="panel">
 <div class="controls">
-<div class="field"><label for="custom">Optional starting letters (leave blank for random)</label><input id="custom" maxlength="6" placeholder="e.g. Dawt" autocomplete="off"></div>
-<div class="field"><label for="length">Username length</label><select id="length"><option value="3">3 characters</option><option value="4" selected>4 characters</option><option value="5">5 characters</option><option value="6">6 characters</option></select></div>
+<div class="field"><label for="custom">OPTIONAL STARTING TEXT</label><input id="custom" maxlength="6" placeholder="e.g. Dawt" autocomplete="off"></div>
+<div class="field"><label for="length">USERNAME LENGTH</label><select id="length"><option value="3">3 characters</option><option value="4" selected>4 characters</option><option value="5">5 characters</option><option value="6">6 characters</option></select></div>
 <button id="generate">✦ Generate 50</button>
 </div>
-<div class="actions"><button class="secondary" id="check" disabled>Recheck usernames</button><button class="secondary" id="copy" disabled>Copy available names</button><button class="secondary" id="clear">Clear</button></div>
-<div class="progressrow"><span id="progressText">Ready to generate usernames</span><span id="progressNum">0 / 0</span></div><div class="track"><div class="bar" id="bar"></div></div>
-<div class="resultshead"><h2>Scan results</h2><span class="counts" id="counts">0 usernames</span></div>
-<div id="results" class="empty">Click <b>Generate 50</b> to create a list.</div>
-<p class="note">Availability note: AVAILABLE* means Roblox's public lookup did not return an existing account. It is not a guarantee that Roblox will accept the name at signup. API/network failures are shown as ERROR, never as available.</p>
-</section></main>
+<div class="actions"><button class="secondary" id="check" disabled>↻ Recheck usernames</button><button class="secondary" id="copy" disabled>▣ Copy available</button><button class="secondary" id="copyall" disabled>Copy all</button><button class="secondary" id="clear">Clear list</button></div>
+<div class="progressrow"><span id="progressText">Ready when you are — generate a batch to begin.</span><span id="progressNum">0 / 50</span></div><div class="track"><div class="bar" id="bar"></div></div>
+<div class="stats">
+<div class="stat available"><div class="num" id="availableCount">—</div><div class="cap">Available*</div></div>
+<div class="stat taken"><div class="num" id="takenCount">—</div><div class="cap">Taken</div></div>
+<div class="stat failed"><div class="num" id="errorCount">—</div><div class="cap">Errors</div></div>
+</div>
+<div class="resultshead"><h2>✦ Scan results</h2><span class="counts" id="counts">0 usernames</span></div>
+<div class="resulttools"><input id="search" placeholder="Search generated usernames…" autocomplete="off"><select id="filter" aria-label="Filter results"><option value="all">All statuses</option><option value="free">Available*</option><option value="taken">Taken</option><option value="checking">Checking</option><option value="error">Errors</option></select></div>
+<div id="results" class="empty">Your generated usernames will appear here.</div>
+<p class="note">* AVAILABLE means Roblox's public lookup did not return an existing account. It does not guarantee Roblox will accept the name at signup. If requests are blocked or fail, results show ERROR instead of guessing.</p>
+</section>
+<div class="footer">BUILT FOR USERNAME HUNTING · ROBLOX PUBLIC LOOKUP</div>
+</main>
 <script>
 const $=id=>document.getElementById(id);let names=[],states=[],busy=false;
 const alphabet='abcdefghijklmnopqrstuvwxyz0123456789';
 function randName(n,prefix){let s=prefix.toLowerCase();while(s.length<n)s+=alphabet[Math.floor(Math.random()*alphabet.length)];return s.slice(0,n)}
-function render(){const root=$('results');$('counts').textContent=names.length+' usernames';$('check').disabled=!names.length||busy;$('copy').disabled=!states.some(x=>x==='free')||busy;if(!names.length){root.className='empty';root.textContent='Click Generate 50 to create a list.';return}root.className='list';root.innerHTML='';names.forEach((name,i)=>{const el=document.createElement('div');el.className='item';const nm=document.createElement('span');nm.className='username';nm.textContent=name;const st=document.createElement('span');st.className='status '+(states[i]||'checking');st.textContent=({taken:'TAKEN',free:'AVAILABLE*',checking:'WAITING',error:'ERROR'})[states[i]||'checking'];el.append(nm,st);root.append(el)})}
-function generate(){const n=Number($('length').value),prefix=$('custom').value.trim().replace(/[^a-z0-9]/gi,'').slice(0,n);if($('custom').value.trim()&&!prefix){$('progressText').textContent='Use letters or numbers for the starting text.';return}const set=new Set();while(set.size<50)set.add(randName(n,prefix));names=[...set];states=names.map(()=>'checking');$('progressText').textContent='50 names generated. Checking with Roblox now...';$('progressNum').textContent='0 / 50';$('bar').style.width='0%';render();checkAll()}
-async function checkAll(){if(busy||!names.length)return;busy=true;states=names.map(()=>'checking');render();let done=0;for(let i=0;i<names.length;i+=10){const batch=names.slice(i,i+10);try{const res=await fetch('https://users.roblox.com/v1/usernames/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usernames:batch,excludeBannedUsers:false})});if(!res.ok)throw new Error('Roblox API returned '+res.status);const data=await res.json();if(!Array.isArray(data.data))throw new Error('Unexpected Roblox response');const found=new Set(data.data.map(u=>String(u.requestedUsername||u.name||'').toLowerCase()));batch.forEach((nm,j)=>states[i+j]=found.has(nm.toLowerCase())?'taken':'free')}catch(e){batch.forEach((nm,j)=>states[i+j]='error');$('progressText').textContent='Some checks failed: '+e.message+'. You can retry.'}done+=batch.length;$('progressNum').textContent=done+' / 50';$('bar').style.width=(done/50*100)+'%';render()}busy=false;$('check').disabled=false;$('progressText').textContent=states.every(s=>s==='error')?'Roblox lookup failed. Check your connection or retry.':'Scan finished. AVAILABLE* means no existing account was returned; see availability note.';render()}
-$('generate').addEventListener('click',generate);$('check').addEventListener('click',checkAll);$('clear').addEventListener('click',()=>{names=[];states=[];$('progressText').textContent='Ready to generate usernames';$('progressNum').textContent='0 / 0';$('bar').style.width='0%';render()});$('copy').addEventListener('click',async()=>{const out=names.filter((n,i)=>states[i]==='free');try{await navigator.clipboard.writeText(out.join('\n'));$('progressText').textContent='Copied '+out.length+' no-match usernames.'}catch(e){$('progressText').textContent='Clipboard access blocked by browser.'}});
-</script></body></html>
+function updateStats(){const c={free:states.filter(x=>x==='free').length,taken:states.filter(x=>x==='taken').length,error:states.filter(x=>x==='error').length};$('availableCount').textContent=c.free;$('takenCount').textContent=c.taken;$('errorCount').textContent=c.error;$('check').disabled=!names.length||busy;$('copy').disabled=!c.free||busy;$('copyall').disabled=!names.length||busy}
+function render(){const root=$('results'),q=$('search').value.trim().toLowerCase(),filter=$('filter').value;$('counts').textContent=names.length+' usernames';updateStats();if(!names.length){root.className='empty';root.textContent='Your generated usernames will appear here.';return}const shown=names.map((name,i)=>({name,i,state:states[i]||'checking'})).filter(x=>(!q||x.name.toLowerCase().includes(q))&&(filter==='all'||x.state===filter));if(!shown.length){root.className='empty';root.textContent='No usernames match this search or filter.';return}root.className='list';root.innerHTML='';shown.forEach(({name,i,state})=>{const el=document.createElement('div');el.className='item';el.style.animationDelay=Math.min(i,20)*18+'ms';const left=document.createElement('div');left.className='namewrap';const idx=document.createElement('span');idx.className='index';idx.textContent=String(i+1).padStart(2,'0');const nm=document.createElement('span');nm.className='username';nm.textContent=name;left.append(idx,nm);const right=document.createElement('div');right.className='namewrap';const st=document.createElement('span');st.className='status '+state;st.textContent=({taken:'TAKEN',free:'AVAILABLE*',checking:'CHECKING',error:'ERROR'})[state]||'WAITING';const cp=document.createElement('button');cp.className='copyone';cp.textContent='Copy';cp.title='Copy '+name;cp.addEventListener('click',()=>copyText(name,'Copied '+name));right.append(st,cp);el.append(left,right);root.append(el)})}
+function generate(){const n=Number($('length').value),raw=$('custom').value.trim(),prefix=raw.replace(/[^a-z0-9]/gi,'').slice(0,n);if(raw&&!prefix){$('progressText').textContent='Enter letters or numbers for the starting text.';return}const set=new Set();while(set.size<50)set.add(randName(n,prefix));names=[...set];states=names.map(()=>'checking');$('progressText').textContent='50 names generated — checking with Roblox…';$('progressNum').textContent='0 / 50';$('bar').style.width='0%';render();checkAll()}
+async function checkAll(){if(busy||!names.length)return;busy=true;states=names.map(()=>'checking');$('progressText').textContent='Contacting Roblox public lookup…';render();let done=0;for(let i=0;i<names.length;i+=10){const batch=names.slice(i,i+10);try{const res=await fetch('https://users.roblox.com/v1/usernames/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usernames:batch,excludeBannedUsers:false})});if(!res.ok)throw new Error('Roblox API returned '+res.status);const data=await res.json();if(!Array.isArray(data.data))throw new Error('Unexpected Roblox response');const found=new Set(data.data.map(u=>String(u.requestedUsername||u.name||'').toLowerCase()));batch.forEach((nm,j)=>states[i+j]=found.has(nm.toLowerCase())?'taken':'free')}catch(e){batch.forEach((nm,j)=>states[i+j]='error');$('progressText').textContent='Lookup issue: '+e.message+' — retry if needed.'}done+=batch.length;$('progressNum').textContent=done+' / '+names.length;$('bar').style.width=(done/names.length*100)+'%';render()}busy=false;$('progressText').textContent=states.every(s=>s==='error')?'Roblox lookup failed. Check connection or retry.':'Scan complete — review the results below.';render()}
+async function copyText(value,message){try{await navigator.clipboard.writeText(value);$('progressText').textContent=message}catch(e){$('progressText').textContent='Clipboard access blocked by browser.'}}
+$('generate').addEventListener('click',generate);$('check').addEventListener('click',checkAll);$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
+$('clear').addEventListener('click',()=>{names=[];states=[];$('progressText').textContent='Ready when you are — generate a batch to begin.';$('progressNum').textContent='0 / 50';$('bar').style.width='0%';$('search').value='';$('filter').value='all';render()});
+$('copy').addEventListener('click',()=>copyText(names.filter((n,i)=>states[i]==='free').join('\n'),'Copied available* usernames.'));
+$('copyall').addEventListener('click',()=>copyText(names.join('\n'),'Copied all 50 usernames.'));
+const canvas=$('particles'),ctx=canvas.getContext('2d');let dots=[];
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:Math.min(65,Math.floor(innerWidth/20))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.7+.4,v:Math.random()*.35+.08,a:Math.random()*.45+.12}))}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of dots){p.y-=p.v;if(p.y< -5){p.y=innerHeight+5;p.x=Math.random()*innerWidth}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(190,139,255,'+p.a+')';ctx.fill()}requestAnimationFrame(animate)}
+addEventListener('resize',resize);resize();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)animate();
+</script>
+</body></html>
