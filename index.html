@@ -75,7 +75,7 @@ button:active{transform:translateY(0) scale(.98)}button:disabled{opacity:.4;curs
 <div class="resultshead"><h2>✦ Scan results</h2><span class="counts" id="counts">0 usernames</span></div>
 <div class="resulttools"><input id="search" placeholder="Search generated usernames…" autocomplete="off"><select id="filter" aria-label="Filter results"><option value="all">All statuses</option><option value="free">Available*</option><option value="taken">Taken</option><option value="checking">Checking</option><option value="error">Errors</option></select></div>
 <div id="results" class="empty">Your generated usernames will appear here.</div>
-<p class="note">* AVAILABLE means Roblox's public lookup did not return an existing account. It does not guarantee Roblox will accept the name at signup. If requests are blocked or fail, results show ERROR instead of guessing.</p>
+<p class="note">* AVAILABLE means Roblox's public lookup did not return an existing account. It does not guarantee Roblox will accept the name at signup. The scanner tries Roblox first, then a community-operated relay if the direct request is blocked. Relay availability is not guaranteed. Failed requests show ERROR instead of guessing.</p>
 </section>
 <div class="footer">BUILT FOR USERNAME HUNTING · ROBLOX PUBLIC LOOKUP</div>
 </main>
@@ -86,7 +86,29 @@ function randName(n,prefix){let s=prefix.toLowerCase();while(s.length<n)s+=alpha
 function updateStats(){const c={free:states.filter(x=>x==='free').length,taken:states.filter(x=>x==='taken').length,error:states.filter(x=>x==='error').length};$('availableCount').textContent=c.free;$('takenCount').textContent=c.taken;$('errorCount').textContent=c.error;$('check').disabled=!names.length||busy;$('copy').disabled=!c.free||busy;$('copyall').disabled=!names.length||busy}
 function render(){const root=$('results'),q=$('search').value.trim().toLowerCase(),filter=$('filter').value;$('counts').textContent=names.length+' usernames';updateStats();if(!names.length){root.className='empty';root.textContent='Your generated usernames will appear here.';return}const shown=names.map((name,i)=>({name,i,state:states[i]||'checking'})).filter(x=>(!q||x.name.toLowerCase().includes(q))&&(filter==='all'||x.state===filter));if(!shown.length){root.className='empty';root.textContent='No usernames match this search or filter.';return}root.className='list';root.innerHTML='';shown.forEach(({name,i,state})=>{const el=document.createElement('div');el.className='item';el.style.animationDelay=Math.min(i,20)*18+'ms';const left=document.createElement('div');left.className='namewrap';const idx=document.createElement('span');idx.className='index';idx.textContent=String(i+1).padStart(2,'0');const nm=document.createElement('span');nm.className='username';nm.textContent=name;left.append(idx,nm);const right=document.createElement('div');right.className='namewrap';const st=document.createElement('span');st.className='status '+state;st.textContent=({taken:'TAKEN',free:'AVAILABLE*',checking:'CHECKING',error:'ERROR'})[state]||'WAITING';const cp=document.createElement('button');cp.className='copyone';cp.textContent='Copy';cp.title='Copy '+name;cp.addEventListener('click',()=>copyText(name,'Copied '+name));right.append(st,cp);el.append(left,right);root.append(el)})}
 function generate(){const n=Number($('length').value),raw=$('custom').value.trim(),prefix=raw.replace(/[^a-z0-9]/gi,'').slice(0,n);if(raw&&!prefix){$('progressText').textContent='Enter letters or numbers for the starting text.';return}const set=new Set();while(set.size<50)set.add(randName(n,prefix));names=[...set];states=names.map(()=>'checking');$('progressText').textContent='50 names generated — checking with Roblox…';$('progressNum').textContent='0 / 50';$('bar').style.width='0%';render();checkAll()}
-async function checkAll(){if(busy||!names.length)return;busy=true;states=names.map(()=>'checking');$('progressText').textContent='Contacting Roblox public lookup…';render();let done=0;for(let i=0;i<names.length;i+=10){const batch=names.slice(i,i+10);try{const res=await fetch('https://users.roblox.com/v1/usernames/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usernames:batch,excludeBannedUsers:false})});if(!res.ok)throw new Error('Roblox API returned '+res.status);const data=await res.json();if(!Array.isArray(data.data))throw new Error('Unexpected Roblox response');const found=new Set(data.data.map(u=>String(u.requestedUsername||u.name||'').toLowerCase()));batch.forEach((nm,j)=>states[i+j]=found.has(nm.toLowerCase())?'taken':'free')}catch(e){batch.forEach((nm,j)=>states[i+j]='error');$('progressText').textContent='Lookup issue: '+e.message+' — retry if needed.'}done+=batch.length;$('progressNum').textContent=done+' / '+names.length;$('bar').style.width=(done/names.length*100)+'%';render()}busy=false;$('progressText').textContent=states.every(s=>s==='error')?'Roblox lookup failed. Check connection or retry.':'Scan complete — review the results below.';render()}
+async function lookupBatch(batch){
+  const body=JSON.stringify({usernames:batch,excludeBannedUsers:false});
+  const endpoints=[
+    {url:'https://users.roblox.com/v1/usernames/users',label:'Roblox'},
+    {url:'https://users.roproxy.com/v1/usernames/users',label:'backup relay'}
+  ];
+  let lastError;
+  for(const endpoint of endpoints){
+    try{
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),12000);
+      let res;
+      try{res=await fetch(endpoint.url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body,signal:controller.signal})}
+      finally{clearTimeout(timer)}
+      if(!res.ok)throw new Error(endpoint.label+' returned HTTP '+res.status);
+      const data=await res.json();
+      if(!Array.isArray(data.data))throw new Error(endpoint.label+' returned an unexpected response');
+      return data.data;
+    }catch(err){lastError=err}
+  }
+  throw new Error(lastError&&lastError.name==='AbortError'?'Request timed out. Both lookup services failed or were blocked.':(lastError?.message||'Both lookup services failed or were blocked.'));
+}
+async function checkAll(){if(busy||!names.length)return;busy=true;states=names.map(()=>'checking');$('progressText').textContent='Contacting Roblox username lookup…';render();let done=0;for(let i=0;i<names.length;i+=10){const batch=names.slice(i,i+10);try{const data=await lookupBatch(batch);const found=new Set(data.map(u=>String(u.requestedUsername||u.name||'').toLowerCase()));batch.forEach((nm,j)=>states[i+j]=found.has(nm.toLowerCase())?'taken':'free')}catch(e){batch.forEach((nm,j)=>states[i+j]='error');$('progressText').textContent='Lookup failed: '+e.message}done+=batch.length;$('progressNum').textContent=done+' / '+names.length;$('bar').style.width=(done/names.length*100)+'%';render()}busy=false;$('progressText').textContent=states.every(s=>s==='error')?'Both lookup routes failed. Try again later or check your connection.':states.some(s=>s==='error')?'Some batches failed. Press Recheck to retry the errors.':'Scan complete — review the results below.';render()}
 async function copyText(value,message){try{await navigator.clipboard.writeText(value);$('progressText').textContent=message}catch(e){$('progressText').textContent='Clipboard access blocked by browser.'}}
 $('generate').addEventListener('click',generate);$('check').addEventListener('click',checkAll);$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
 $('clear').addEventListener('click',()=>{names=[];states=[];$('progressText').textContent='Ready when you are — generate a batch to begin.';$('progressNum').textContent='0 / 50';$('bar').style.width='0%';$('search').value='';$('filter').value='all';render()});
